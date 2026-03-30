@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Sitemap Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="app">
+    <div class="card">
+        <h1>Sitemap Generator</h1>
+        <p class="subtitle">Создание sitemap из текстовых списков</p>
+
+        <form id="upload-form">
+            <!-- файл -->
+            <label class="label">Файл (.txt)</label>
+            <input type="file" name="file" required>
+
+            <!-- сайт -->
+            <label class="label">Сайт</label>
+            <select name="site" id="site">
+                <option value="translate">translate.ru</option>
+                <option value="online-translator">online-translator.com</option>
+            </select>
+
+            <!-- метод -->
+            <label class="label">Метод</label>
+            <select name="sitemap_type" id="sitemap_type">
+                <option value="translation">Перевод</option>
+                <option value="conjugation_and_declension">
+                    Склонение и спряжение
+                </option>
+            </select>
+
+            <!-- языки -->
+            <div id="languages"></div>
+
+            <button type="submit" id="submit-btn">
+                Создать sitemap
+            </button>
+        </form>
+
+        <!-- результат -->
+        <div id="result" class="result hidden">
+            <p>Файл готов</p>
+            <a id="download-link" class="download-btn" href="#">
+                Скачать файл
+            </a>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
