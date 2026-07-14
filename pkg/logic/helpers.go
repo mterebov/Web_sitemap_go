@@ -64,6 +64,28 @@ func IsAcceptedLanguage(code string, langs map[string]Language) (Language, bool)
 	return lang, ok
 }
 
+// FilterOptions — набор фильтров, применяемых к строкам файла.
+type FilterOptions struct {
+	ToLower          bool // приводить строки к нижнему регистру
+	RemoveBadSymbols bool // удалять строки со спецсимволами
+	LimitWords       bool // удалять строки длиннее MaxWords слов
+	MaxWords         int
+	ReplaceDash      bool // заменять " - " на "-"
+	Sort             bool // сортировать строки
+}
+
+// DefaultFilterOptions — все фильтры включены (прежнее поведение утилиты).
+func DefaultFilterOptions() FilterOptions {
+	return FilterOptions{
+		ToLower:          true,
+		RemoveBadSymbols: true,
+		LimitWords:       true,
+		MaxWords:         5,
+		ReplaceDash:      true,
+		Sort:             true,
+	}
+}
+
 func errSymClean(word string) bool {
 	errSym := []string{
 		"/", "\\", "(", ")", "*", ",", ".", ":", `"`, "«", "»", "'",
@@ -77,8 +99,8 @@ func errSymClean(word string) bool {
 	return true
 }
 
-func lenClean(word string) bool {
-	return len(strings.Fields(word)) <= 5
+func lenClean(word string, maxWords int) bool {
+	return len(strings.Fields(word)) <= maxWords
 }
 
 func ToLower(data []string) []string {
@@ -94,24 +116,42 @@ func QuoteSort(data []string) []string {
 	return data
 }
 
-func Clean(data []string) []string {
+func Clean(data []string, opts FilterOptions) []string {
 	out := make([]string, 0, len(data))
 	errs := 0
 
 	for _, word := range data {
-		if errSymClean(word) && lenClean(word) {
-			if strings.Contains(word, " - ") {
-				out = append(out, strings.ReplaceAll(word, " - ", "-"))
-			} else {
-				out = append(out, word)
-			}
-		} else {
+		if opts.RemoveBadSymbols && !errSymClean(word) {
 			errs++
+			continue
 		}
+		if opts.LimitWords && !lenClean(word, opts.MaxWords) {
+			errs++
+			continue
+		}
+		if opts.ReplaceDash {
+			word = strings.ReplaceAll(word, " - ", "-")
+		}
+		out = append(out, word)
 	}
 
-	log.Printf("Исправлено %d ошибочных строк", errs)
+	log.Printf("Удалено %d ошибочных строк", errs)
 	return out
+}
+
+// ApplyFilters применяет к строкам выбранные фильтры в прежнем порядке:
+// нижний регистр -> чистка -> сортировка.
+func ApplyFilters(data []string, opts FilterOptions) []string {
+	if opts.ToLower {
+		data = ToLower(data)
+	}
+	if opts.RemoveBadSymbols || opts.LimitWords || opts.ReplaceDash {
+		data = Clean(data, opts)
+	}
+	if opts.Sort {
+		data = QuoteSort(data)
+	}
+	return data
 }
 
 func URLCoding(data []string) []string {

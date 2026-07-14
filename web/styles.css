@@ -58,6 +58,82 @@ select:focus {
     border-color: #2563eb;
 }
 
+.advanced {
+    margin-top: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+}
+
+.advanced summary {
+    cursor: pointer;
+    color: #374151;
+    user-select: none;
+}
+
+.advanced summary:hover {
+    color: #2563eb;
+}
+
+.advanced-body {
+    margin-top: 10px;
+}
+
+.advanced-hint {
+    margin: 0 0 8px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.checkbox input[type="checkbox"] {
+    margin: 2px 0 0;
+    flex-shrink: 0;
+    accent-color: #2563eb;
+}
+
+/* строка с числовым полем — элементы по центру */
+.checkbox-inline {
+    align-items: center;
+}
+
+.checkbox-inline input[type="checkbox"] {
+    margin: 0;
+}
+
+.checkbox input[type="number"] {
+    width: 58px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+.checkbox input[type="number"]:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.checkbox input[type="number"]:disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+}
+
+.checkbox code {
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 1px 4px;
+    border-radius: 4px;
+}
+
 button {
     width: 100%;
     margin-top: 20px;

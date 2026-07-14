@@ -59,17 +59,22 @@ func FileGetter(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	filters, err := parseFilters(r)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+
 	req := UploadRequest{
 		LangFrom:    langFrom,
 		LangTo:      langTo,
 		SitemapType: sitemapType,
 		Site: 		 site,
+		Filters:     filters,
 	}
 
-	// Прочищаем данные
-	data = logic.ToLower(data)
-	data = logic.Clean(data)
-	data = logic.QuoteSort(data)
+	// Прочищаем данные по выбранным фильтрам
+	data = logic.ApplyFilters(data, req.Filters)
 	data = logic.URLCoding(data)
 
 	switch req.Site {

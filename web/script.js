@@ -42,11 +42,29 @@ function renderLanguages() {
 sitemapType.addEventListener("change", renderLanguages);
 renderLanguages();
 
+// --- фильтры (расширенные настройки) ---
+const filterNames = [
+    "to_lower", "remove_bad_symbols", "limit_words",
+    "replace_dash", "sort_lines"
+];
+const limitWords = document.getElementById("limit_words");
+const maxWords = document.getElementById("max_words");
+
+limitWords.addEventListener("change", () => {
+    maxWords.disabled = !limitWords.checked;
+});
+
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
     result.classList.add("hidden");
 
     const formData = new FormData(form);
+
+    // невыбранные чекбоксы не попадают в FormData —
+    // отправляем явные true/false для каждого фильтра
+    filterNames.forEach(name => {
+        formData.set(name, form.elements[name].checked);
+    });
 
     if (
         formData.get("sitemap_type") === "translation" &&

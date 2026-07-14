@@ -36,6 +36,43 @@
             <!-- языки -->
             <div id="languages"></div>
 
+            <!-- расширенные настройки -->
+            <details class="advanced">
+                <summary>Расширенные настройки</summary>
+                <div class="advanced-body">
+                    <p class="advanced-hint">Фильтры, применяемые к строкам файла</p>
+
+                    <label class="checkbox">
+                        <input type="checkbox" name="to_lower" checked>
+                        <span>Приводить к нижнему регистру</span>
+                    </label>
+
+                    <label class="checkbox">
+                        <input type="checkbox" name="remove_bad_symbols" checked>
+                        <span>Удалять строки со спецсимволами
+                            <code>/ \ ( ) * , . : " « » '</code></span>
+                    </label>
+
+                    <label class="checkbox checkbox-inline">
+                        <input type="checkbox" name="limit_words" id="limit_words" checked>
+                        <span>Удалять строки длиннее</span>
+                        <input type="number" name="max_words" id="max_words"
+                               value="5" min="1">
+                        <span>слов</span>
+                    </label>
+
+                    <label class="checkbox">
+                        <input type="checkbox" name="replace_dash" checked>
+                        <span>Заменять « - » на «-»</span>
+                    </label>
+
+                    <label class="checkbox">
+                        <input type="checkbox" name="sort_lines" checked>
+                        <span>Сортировать строки</span>
+                    </label>
+                </div>
+            </details>
+
             <button type="submit" id="submit-btn">
                 Создать sitemap
             </button>
