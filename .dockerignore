@@ -1,0 +1,6 @@
+.git
+.claude
+Dockerfile
+docker-compose.yml
+Caddyfile
+*.md
